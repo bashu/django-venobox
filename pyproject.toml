@@ -6,8 +6,8 @@ requires = [ "hatch-fancy-pypi-readme>=24.1", "hatchling>=1.27" ]
 name = "django-venobox"
 version = "0.2.0"
 description = "Simple venobox modal for Django"
-license = "BSD-3-Clause"
-license-files = [ "LICENSE" ]
+license = "BSD-3-Clause AND MIT"
+license-files = [ "LICENSE", "src/venobox/static/venobox/LICENSE" ]
 authors = [ { name = "Basil Shubin", email = "basil.shubin@gmail.com" } ]
 requires-python = ">=3.11"
 classifiers = [
@@ -50,10 +50,10 @@ dev = [
 ]
 
 [tool.hatch]
-metadata.hooks.fancy-pypi-readme.content-type = "text/x-rst"
-metadata.hooks.fancy-pypi-readme.fragments = [ { path = "README.rst" }, { text = "\n" }, { path = "CHANGES.rst" } ]
+metadata.hooks.fancy-pypi-readme.content-type = "text/markdown"
+metadata.hooks.fancy-pypi-readme.fragments = [ { path = "README.md" }, { text = "\n" }, { path = "CHANGES.md" } ]
 build.targets.wheel.packages = [ "src/venobox" ]
-build.targets.sdist.only-include = [ "src", "CHANGES.rst", "README.rst" ]
+build.targets.sdist.only-include = [ "src", "CHANGES.md", "README.md" ]
 
 # ==== djLint ====
 [tool.djlint]
